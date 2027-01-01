@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los buses de Costa Rica en datos</title>
+<meta name="description" content="Cuándo y dónde pasan los buses de Costa Rica, según el feed abierto GTFS Cero.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Los buses de Costa Rica en datos</h1>
+    <p class="lead" id="entrada">Cargando…</p>
+    <p class="credito">Datos abiertos de SIMOVI, Universidad de Costa Rica; se usan con crédito al laboratorio (<a href="https://infotp.simovi.org/comunicados/gtfs-cero">comunicado</a>).</p>
+    <p class="aviso">Proyecto personal, no oficial. Usa GTFS Cero, una versión de prueba del feed.</p>
+    <ul class="cifras" id="cifras"></ul>
+  </header>
+
+  <section>
+    <h2 id="t-mapa">Dónde pasan</h2>
+    <p id="p-mapa"></p>
+    <figure>
+      <canvas id="mapa" role="img" aria-label="Mapa de las paradas de bus de Costa Rica"></canvas>
+      <div id="globo" hidden></div>
+      <figcaption id="leyenda"></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 id="t-horas">A qué hora salen</h2>
+    <p id="p-horas"></p>
+    <figure><div id="horas"></div></figure>
+  </section>
+
+  <section>
+    <h2>Rutas por provincia</h2>
+    <p id="p-provincias"></p>
+    <div id="provincias"></div>
+  </section>
+
+  <section>
+    <h2 id="t-paradas">Paradas con más servicio</h2>
+    <p>Salidas en un día laborable. El nombre es el que trae el feed.</p>
+    <div id="paradas"></div>
+  </section>
+
+  <section>
+    <h2>Lo que estos datos no dicen</h2>
+    <ul>
+      <li>No hay tarifas: el feed todavía no incluye las de ARESEP.</li>
+      <li>No están todas las rutas. SIMOVI estimó, al publicarlo el 15 de diciembre de 2026, que cubre el 91 % de las salidas semanales autorizadas.</li>
+      <li>Son horarios programados, no el paso real de los buses. Las horas en cada parada son estimaciones.</li>
+      <li>No miden demanda ni ocupación.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Datos abiertos de SIMOVI, Universidad de Costa Rica; se usan con crédito al laboratorio (<a href="https://infotp.simovi.org/comunicados/gtfs-cero">comunicado</a>).</p>
+    <p>GTFS Cero, <a href="https://feeds.simovi.org/tpcr/cero.zip">feeds.simovi.org/tpcr/cero.zip</a>, elaborado para el MOPT y el CTP.</p>
+    <p id="version"></p>
+  </footer>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>

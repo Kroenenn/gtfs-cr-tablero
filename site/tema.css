@@ -1,0 +1,22 @@
+/* Colores y tipografía del sitio. Para cambiar el diseño, se edita solo este archivo. */
+:root {
+  --fuente: system-ui, "Segoe UI", sans-serif;
+
+  --tinta: #14213d;
+  --suave: #5b6478;
+  --fondo: #fbfaf7;
+  --linea: #e4e1d8;
+  --inverso: #fff;
+  --acento: #1d4ed8;
+
+  /* Gráfico por hora: entre semana, sábado, domingo */
+  --serie-1: #1d4ed8;
+  --serie-2: #c2410c;
+  --serie-3: #0f766e;
+
+  /* Mapa: de sin salidas a 100 o más */
+  --mapa-0: #c9c5b8;
+  --mapa-1: #93b4f0;
+  --mapa-2: #3b6fe0;
+  --mapa-3: #0b1f5c;
+}
