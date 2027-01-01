@@ -1,0 +1,7 @@
+# El feed crudo y los resúmenes generados no van al repo
+*.zip
+site/data/
+salida/
+.venv/
+__pycache__/
+.pytest_cache/

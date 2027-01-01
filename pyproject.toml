@@ -1,0 +1,14 @@
+[project]
+name = "gtfs-cr-tablero"
+version = "0.1.0"
+description = "Tablero web con los datos GTFS de los buses de Costa Rica"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["duckdb>=1.1"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
