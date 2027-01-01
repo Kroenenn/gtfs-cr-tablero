@@ -1,0 +1,41 @@
+name: tablero
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch: # publicar y actualizar a mano
+  # Activar la actualización semanal después de la primera publicación a mano:
+  # schedule:
+  #   - cron: "0 12 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --locked pytest
+      - run: node --check site/app.js
+
+  # Desactivado: solo corre si el repo define la variable PUBLICAR_CLOUDFLARE=true.
+  # Necesita los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID (nunca en el repo).
+  publicar:
+    if: >-
+      vars.PUBLICAR_CLOUDFLARE == 'true' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
+    needs: probar
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publicar
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --locked --no-dev python -m pipeline.build # si el feed no valida, no se publica
+      - uses: cloudflare/wrangler-action@v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=gtfs-cr-tablero --branch=main
